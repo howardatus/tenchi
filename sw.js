@@ -1,7 +1,7 @@
 /* 離線快取：只快取本站自己的檔案，外部網站不快取。
    更新網頁後把 VERSION 改一個新值，使用者下次開啟就會自動換新。
    快取名稱以 tenchi- 開頭，只清自己的舊快取，不會動到其他攻略。 */
-const VERSION = 'tenchi-v2026-12-11-3';
+const VERSION = 'tenchi-v2026-12-11-4';
 const FILES = ['./','index.html','app.js','data.js','tenchi.css','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'];
 
 self.addEventListener('install', e => {
