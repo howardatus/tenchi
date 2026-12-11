@@ -11,10 +11,11 @@ keys = [a or b for a, b in keys]
 os.makedirs(os.path.join(root, 'maps'), exist_ok=True)
 for k in keys:
     dst = os.path.join(root, 'maps', k + '.png')
-    if os.path.exists(dst): continue
+    if os.path.exists(dst) and os.path.getsize(dst) > 0: continue
     req = urllib.request.Request(base + urllib.parse.quote(k) + '.png', headers={'User-Agent': 'Mozilla/5.0 personal-notes'})
     try:
-        open(dst, 'wb').write(urllib.request.urlopen(req, timeout=30).read()); print('ok', k)
+        data = urllib.request.urlopen(req, timeout=30).read()
+        open(dst, 'wb').write(data); print('ok', k)
     except Exception as e:
         print('fail', k, e)
     time.sleep(1)
