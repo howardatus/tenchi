@@ -69,6 +69,7 @@ function render() {
       <div>${c.steps.map((s, i) => box(`${c.id}-s${i}`, `<b>${esc(s[0])}</b>：${esc(s[1])}`) + (s[2] ? `<div class="stepmaps">${s[2].split(',').map(k => `<button type="button" class="sm-btn step-map" data-ch="${c.id}" data-m="${k}">地圖：${esc(MAPS[k][0])}</button>`).join('')}</div>` : '')).join('')}</div>
       <h4>頭目</h4><table>${c.bosses.map((b, i) => `<tr><td>${box(`${c.id}-b${i}`, esc(b[0]))}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join('')}</table>
       <h4>道具</h4><table>${c.items.map((b, i) => `<tr><td>${box(`${c.id}-i${i}`, esc(b[0]))}</td><td>${esc(b[1])}</td></tr>`).join('')}</table>
+      ${c.tips ? `<h4>小抄</h4><ul class="tips">${c.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       <p class="src">來源：<a href="${SRC[c.src].url}" target="_blank" rel="noreferrer">${esc(SRC[c.src].name)}</a>（本頁為自己改寫的摘要）。地圖來源：<a href="${MAP_PAGE}" target="_blank" rel="noreferrer">レトロRPGの攻略マップ</a>（私用，圖不在 repo）</p></details>`;
   }
   $('#chapters').innerHTML = h || '<p class="goal">沒有符合的章節。</p>';

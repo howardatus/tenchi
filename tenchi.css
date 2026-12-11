@@ -18,3 +18,4 @@ h4{color:var(--acc);margin:1rem 0 .2rem}table{width:100%;border-collapse:collaps
 .sticky-map.collapsed .sm-view,.sticky-map.collapsed .map-note{display:none}.map-note{margin:.2rem .5rem;font-size:.75rem;color:var(--mute)}.sm-fallback{padding:1rem;font-size:.9rem;color:var(--mute);text-align:center;margin:auto}
 .stepmaps{margin:0 0 .4rem 1.7rem;display:flex;gap:.3rem;flex-wrap:wrap}.card{scroll-margin-top:calc(var(--map-h,0px) + .5rem)}
 @media(max-width:600px){.sticky-map-body{height:28vh;height:28dvh}}
+.tips{margin:.2rem 0;padding-left:1.2rem;color:var(--mute)}.tips li{margin:.3rem 0}
