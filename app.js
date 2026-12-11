@@ -7,6 +7,16 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function box(k, label) {
   return `<label class="chk"><input type="checkbox" data-k="${k}" ${st[k] ? 'checked' : ''}><span>${label}</span></label>`;
 }
+function mapHtml(keys) {
+  return `<div class="maps">${keys.split(',').map(k => {
+    const u = MAP_BASE + encodeURIComponent(k) + '.png', loc = 'maps/' + encodeURIComponent(k) + '.png', n = esc(MAPS[k] || k);
+    return `<figure><a href="${loc}" target="_blank"><img loading="lazy" src="${loc}" alt="${n}" data-fb="${u}" data-n="${n}"></a><figcaption>${n}</figcaption></figure>`;
+  }).join('')}</div>`;
+}
+document.addEventListener('error', e => {
+  const t = e.target; if (t.tagName !== 'IMG' || !t.dataset.fb) return;
+  const f = t.closest('figure'); f.innerHTML = `<a class="mapfb" href="${t.dataset.fb}" target="_blank" rel="noreferrer">${t.dataset.n}<br>（本機沒有圖，開 VGMaps）</a>`;
+}, true);
 function render() {
   const q = ($('#q').value || '').trim();
   let h = '';
@@ -16,10 +26,10 @@ function render() {
     const done = c.steps.filter((_, i) => st[`${c.id}-s${i}`]).length;
     h += `<details class="card" id="${c.id}" open><summary><span class="no">第 ${c.no} 章</span> ${esc(c.title)} <em>${done}/${c.steps.length}</em></summary>
       <p class="goal">${esc(c.goal)}</p>
-      <div>${c.steps.map((s, i) => box(`${c.id}-s${i}`, `<b>${esc(s[0])}</b>：${esc(s[1])}`)).join('')}</div>
+      <div>${c.steps.map((s, i) => box(`${c.id}-s${i}`, `<b>${esc(s[0])}</b>：${esc(s[1])}`) + (s[2] ? mapHtml(s[2]) : '')).join('')}</div>
       <h4>頭目</h4><table>${c.bosses.map((b, i) => `<tr><td>${box(`${c.id}-b${i}`, esc(b[0]))}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join('')}</table>
       <h4>道具</h4><table>${c.items.map((b, i) => `<tr><td>${box(`${c.id}-i${i}`, esc(b[0]))}</td><td>${esc(b[1])}</td></tr>`).join('')}</table>
-      <p class="src">來源：<a href="${SRC[c.src].url}" target="_blank" rel="noreferrer">${esc(SRC[c.src].name)}</a>（本頁為自己改寫的摘要）</p></details>`;
+      <p class="src">來源：<a href="${SRC[c.src].url}" target="_blank" rel="noreferrer">${esc(SRC[c.src].name)}</a>（本頁為自己改寫的摘要）。地圖來源：<a href="${MAP_INDEX}" target="_blank" rel="noreferrer">VGMaps</a>（私用，圖不在 repo）</p></details>`;
   }
   $('#chapters').innerHTML = h || '<p class="goal">沒有符合的章節。</p>';
   $('#roster').innerHTML = ROSTER.map((r, i) => `<tr><td>${box('r' + i, esc(r[0]))}</td><td>${esc(r[1])}</td></tr>`).join('');

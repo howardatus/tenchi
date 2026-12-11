@@ -5,4 +5,4 @@
 - 開啟：直接開 `index.html`。勾選存在瀏覽器 localStorage（key `tenchi-personal-guide-v1`），可匯出／匯入進度。
 - 離線與加入主畫面（PWA）只在 http(s) 網址有效；改版時換 `sw.js` 的 VERSION（快取前綴 `tenchi-`）。
 - 資料在 `data.js`：章節步驟、頭目、道具、武將名冊。來源只有 nesworld 的 destiny.txt（作者未標、無授權聲明），內容是改寫的摘要；沒把握的標「待補／待確認」。
-- 地圖圖片不收進 repo（私用）。
+- 地圖：圖片不進 repo。本機執行 `python tools/fetch_maps.py` 會把 VGMaps 的地圖下載到 `maps/`（已 .gitignore）；沒有圖時頁面退回 VGMaps 連結。

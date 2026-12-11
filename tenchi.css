@@ -9,3 +9,5 @@ input[type=search],button,.fl{background:var(--panel);color:var(--ink);border:1p
 h4{color:var(--acc);margin:1rem 0 .2rem}table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);padding:.3rem .4rem;vertical-align:top;color:var(--mute)}td:first-child{color:var(--ink)}
 .src{font-size:.8rem;color:var(--mute)}a{color:var(--acc)}h2{margin-top:2rem}
 @media(max-width:600px){h1{font-size:1.4rem}table,tbody,tr,td{display:block}td{border:0;padding:.1rem 0}}
+
+.maps{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .6rem 1.7rem}figure{margin:0;text-align:center}figure img{max-width:9rem;max-height:9rem;image-rendering:pixelated;background:#000;border:1px solid var(--line);border-radius:4px}figcaption{font-size:.75rem;color:var(--mute)}.mapfb{font-size:.8rem}
