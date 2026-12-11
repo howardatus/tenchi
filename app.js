@@ -75,7 +75,14 @@ function render() {
   $('#chapters').innerHTML = h || '<p class="goal">沒有符合的章節。</p>';
   $('#roster').innerHTML = ROSTER.map((r, i) => `<tr><td>${box('r' + i, esc(r[0]))}</td><td>${esc(r[1])}</td></tr>`).join('');
   $('#todo').textContent = ROSTER_TODO;
-  progress(); observe(); const f = CHAPTERS.find(c => $('#' + c.id)); if (f && !sm.chId) setMaps(f);
+  renderRef(); progress(); observe(); const f = CHAPTERS.find(c => $('#' + c.id)); if (f && !sm.chId) setMaps(f);
+}
+function renderRef() {
+  const q = ($('#q').value || '').trim(), hit = r => !q || r.join(' ').includes(q);
+  const tbl = (head, rows) => `<div class="tw"><table class="ref"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${/^[\d,—]+$/.test(c) ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const sec = (t, head, rows) => { const r = rows.filter(hit); return r.length ? `<details class="card"${q ? ' open' : ''}><summary>${t} <em>${r.length}</em></summary>${tbl(head, r.map(x => x.map(String)))}</details>` : ''; };
+  $('#ref').innerHTML = sec('道具', ['英文名', '暫譯', '價格', '效果'], ITEMS) + sec('裝備（武器・防具・頭盔）', ['英文名', '暫譯', '類別', '數值', '價格', '地點'], EQUIP) + sec('戰術（依等級）', ['戰術（原文拼音）', '等級', 'TP', '效果'], TACTICS)
+    + `<p class="src">來源：<a href="${REF_SRC.url}" target="_blank" rel="noreferrer">${esc(REF_SRC.name)}</a>。只取數字與事實並自行整理；「—」＝來源沒寫；中文名為暫譯。</p>`;
 }
 function progress() {
   let t = 0, d = 0;
