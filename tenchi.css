@@ -19,3 +19,4 @@ h4{color:var(--acc);margin:1rem 0 .2rem}table{width:100%;border-collapse:collaps
 .stepmaps{margin:0 0 .4rem 1.7rem;display:flex;gap:.3rem;flex-wrap:wrap}.card{scroll-margin-top:calc(var(--map-h,0px) + .5rem)}
 @media(max-width:600px){.sticky-map-body{height:28vh;height:28dvh}}
 .tips{margin:.2rem 0;padding-left:1.2rem;color:var(--mute)}.tips li{margin:.3rem 0}
+.tw{overflow-x:auto}.ref th{text-align:left;color:var(--acc);font-weight:normal;border-bottom:1px solid var(--line);padding:.3rem .4rem;white-space:nowrap}.ref td{color:var(--ink)}.ref td.n{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:600px){table.ref{display:table}.ref thead{display:table-header-group}.ref tbody{display:table-row-group}.ref tr{display:table-row}.ref td,.ref th{display:table-cell;border-top:1px solid var(--line);padding:.3rem .4rem}.ref td{font-size:.85rem}}
